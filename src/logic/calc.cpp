@@ -25,28 +25,21 @@ static double multiply(const double x, const double y) { return x * y; }
 static double divide(const double x, const double y) { return x / y; }
 
 CALC_API double choose_func(const double a, const double b, const char op) {
-	const char* func_name{ nullptr };
-
-	switch (op) {
-	case '+': {
-		return add(a, b);
-	}
-	case '-': {
-		return subtract(a, b);
-	}
-	case '*': {
-		return multiply(a, b);
-	}/*
-	case '/': {
-		if (!b) {
-			std::cout << "Ah yes" << std::endl;
-			return -1;
-		}
-		return divide(a, b);
-	}*/
-	default: {
-		std::cout << "Unknown operator, default rc: ";
-		return 0;
-	}
-	}
+  switch (op) {
+    case '+': return add(a, b);
+    case '-': return subtract(a, b);
+    case '*': return multiply(a, b);
+    /*
+    case '/': {
+      if (!b) {
+        std::cout << "Ah yes" << std::endl;
+        return -1;
+      }
+      return divide(a, b);
+    }*/
+    default: {
+      std::cout << "Unknown operator, default rc: ";
+      return 0;
+    }
+  }
 }

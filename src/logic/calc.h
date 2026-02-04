@@ -19,13 +19,13 @@
 #define LOGIC_CALC_H
 
 #ifdef _WIN32
-	#ifdef CALC_EXPORTS
-		#define CALC_API extern "C" __declspec(dllexport)
-	#else // ^^^ CALC_EXPORTS || CALC_EXPORTS vvv
-		#define CALC_API extern "C" __declspec(dllimport)
-	#endif
+  #ifdef CALC_EXPORTS
+    #define CALC_API extern "C" __declspec(dllexport)
+  #else // ^^^ dllexport || dllimport vvv
+    #define CALC_API extern "C" __declspec(dllimport)
+  #endif
 #else // ^^^ _WIN32 || !_WIN32 vvv
-	#define CALC_API extern "C" __attribute__((visibility("default")))
+  #define CALC_API extern "C" __attribute__((visibility("default")))
 #endif // _WIN32
 
 CALC_API double choose_func(const double x, const double y, const char op);
